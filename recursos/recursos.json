@@ -103,5 +103,20 @@
     "archivo": "/recursos/archivos/estructuras.pdf",
     "formato": "PDF",
     "fecha": "2026-11-16"
+  },
+  {
+    "slug": "muebles",
+    "etiqueta": "Guía de muebles a medida · PDF",
+    "titulo": "Tu skill de *muebles con medidas de obra*",
+    "bajada": "Cómo crear en Claude un proceso que compara el plano de la oficina con el vano real y arma el despiece para el carpintero, con los criterios de <strong>tu</strong> carpintero.",
+    "bullets": [
+      "Qué medir en obra antes de pedir nada, y por qué 15 mm cambian 17 de las 37 piezas de un placard",
+      "Los criterios a definir con tu carpintero: placas, cajones, puertas, tapacanto y herrajes",
+      "Los 6 pasos con los pedidos para copiar en Claude, del cálculo a las láminas y tu propia skill",
+      "El visor 3D del placard para probarlo desde el celular"
+    ],
+    "archivo": "/recursos/archivos/muebles.pdf",
+    "formato": "PDF",
+    "fecha": "2026-12-13"
   }
 ]
