@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /diagnostico/
+Disallow: /diagnostico
 
 Sitemap: https://soyleoai.com/sitemap.xml

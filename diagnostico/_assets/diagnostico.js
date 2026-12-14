@@ -3,7 +3,9 @@
 // La web NO tiene la lista de empresas: le pregunta al Apps Script por este código y recibe solo
 // el nombre, la etapa y las áreas de ese código. Los códigos se manejan en la pestaña "Empresas"
 // de la Google Sheet (ver docs/apps-script-diagnosticos.gs).
-// En local, sin las reescrituras de Vercel: /diagnostico/_form/?t=<código>
+// Además hay un link general, el mismo para todas: /diagnostico y /diagnostico/final. Usa los códigos
+// de CONFIG_DIAG.GENERAL y suma la pregunta "¿En qué empresa o estudio trabajás?".
+// En local, sin las reescrituras de Vercel: /diagnostico/_form/?t=<código> (sin t, el general)
 (async () => {
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -20,7 +22,10 @@
 
   // ---- código del link ----
   const partes = location.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
-  const codigo = ((partes[1] === '_form' ? new URLSearchParams(location.search).get('t') : partes[1]) || '').trim().toLowerCase();
+  const pedido = ((partes[1] === '_form' ? new URLSearchParams(location.search).get('t') : partes[1]) || 'inicial').trim().toLowerCase();
+  const GENERAL = (window.CONFIG_DIAG && window.CONFIG_DIAG.GENERAL) || {};
+  const esGeneral = Object.keys(GENERAL).includes(pedido);
+  const codigo = esGeneral ? GENERAL[pedido] : pedido;
   const NO_EXISTE = ['No encontramos este diagnóstico', 'Revisá que el link esté completo o pedíselo de nuevo a quien te lo mandó.'];
   if (!/^[a-z0-9]{16}$/.test(codigo) || partes.length > 2 && partes[1] !== '_form') return aviso(...NO_EXISTE);
 
@@ -55,6 +60,9 @@
     { id: 'nombre', tipo: 'texto', label: 'Nombre y apellido', req: true, auto: 'name' },
     { id: 'email', tipo: 'email', label: 'Email', req: true, auto: 'email',
       hint: final ? 'El mismo que usaste en el diagnóstico inicial.' : 'Usá el mismo email en la medición final, así comparamos tus resultados.' },
+    // Solo en el link general: en los de una empresa, el dato ya sale del código.
+    ...(esGeneral ? [{ id: 'empresa_declarada', tipo: 'texto', label: '¿En qué empresa o estudio trabajás?', req: true, auto: 'organization',
+      hint: 'Escribí el nombre completo, así juntamos tus respuestas con las de tu equipo.' }] : []),
     { id: 'area', tipo: 'radio', label: '¿En qué área trabajás?', opciones: AREAS, otra: true, req: true, cols: 2 },
     { id: 'puesto', tipo: 'texto', label: '¿Cuál es tu puesto o rol?', req: true, ph: 'Ej.: jefe de obra, proyectista, administrativa' },
   ];
@@ -141,7 +149,7 @@
   const gold = t => esc(t).replace(/\*(.+?)\*/g, '<em>$1</em>');
   const HERO = etapa === 'inicial' ? {
     titulo: '¿En qué se te va el *tiempo* de trabajo?',
-    bajada: `Este diagnóstico nos ayuda a entender cómo trabaja cada área de ${empresa.nombre}: qué tareas hacés, cuánto te llevan y dónde la IA te puede ahorrar horas.`,
+    bajada: `Este diagnóstico nos ayuda a entender cómo trabaja cada área de ${esGeneral ? 'tu empresa' : empresa.nombre}: qué tareas hacés, cuánto te llevan y dónde la IA te puede ahorrar horas.`,
     bullets: ['Lleva unos 10 minutos.', 'No hay respuestas correctas: lo que más sirve son los tiempos reales.',
       'Con tus respuestas armamos herramientas a medida de tu trabajo.', 'Al final del proceso vas a completar una medición corta para ver qué cambió.'],
     gracias: 'Con tus respuestas vamos a armar las herramientas para tu área. Más adelante te vamos a mandar una medición corta para ver qué cambió.',
@@ -151,8 +159,9 @@
     bullets: ['Lleva unos 8 minutos.', 'Respondé con el mismo criterio que la primera vez.', 'Usá el mismo email del diagnóstico inicial.'],
     gracias: 'Con esto medimos el impacto real de la IA en cada área y definimos los próximos pasos.',
   };
-  document.title = `${etapa === 'inicial' ? 'Diagnóstico' : 'Medición final'} · ${empresa.nombre} · SoyLeo AI`;
-  $('eyebrow').textContent = `${etapa === 'inicial' ? 'Diagnóstico' : 'Medición final'} · ${empresa.nombre}`;
+  const rotulo = (etapa === 'inicial' ? 'Diagnóstico' : 'Medición final') + (esGeneral ? '' : ` · ${empresa.nombre}`);
+  document.title = `${rotulo} · SoyLeo AI`;
+  $('eyebrow').textContent = rotulo;
   $('titulo').innerHTML = gold(HERO.titulo);
   $('bajada').textContent = HERO.bajada;
   $('bullets').innerHTML = HERO.bullets.map(b => `<li>${esc(b)}</li>`).join('');
