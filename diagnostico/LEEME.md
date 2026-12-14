@@ -7,6 +7,20 @@ Cada etapa tiene su propio link con un **código secreto** de 16 caracteres:
 `soyleoai.com/diagnostico/<código>`. El nombre de la empresa no aparece en la URL, así que nadie puede
 cambiarla para entrar al formulario de otra empresa ni pasar de una etapa a otra.
 
+## Link general (el que se usa siempre)
+
+| Etapa | Link |
+|---|---|
+| Diagnóstico inicial | `soyleoai.com/diagnostico` |
+| Medición final | `soyleoai.com/diagnostico/final` |
+
+Es el mismo para todas las empresas. El formulario pregunta en qué empresa o estudio trabaja cada persona
+(columna `empresa_declarada`) y todo llega a las pestañas `empresas · inicial` y `empresas · final`: para ver
+una empresa, filtrá por esa columna. Sus códigos están en `_assets/config.js` (`GENERAL`) y tienen que
+coincidir con las dos filas `empresas` de la Sheet.
+
+Los links con código propio, explicados abajo, siguen funcionando para quien necesite uno separado.
+
 ## Dónde están las empresas y los links
 
 No están en este repositorio, que es público. Viven en la pestaña **"Empresas"** de la Google Sheet
