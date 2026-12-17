@@ -118,5 +118,20 @@
     "archivo": "/recursos/archivos/muebles.pdf",
     "formato": "PDF",
     "fecha": "2026-12-13"
+  },
+  {
+    "slug": "electrica",
+    "etiqueta": "Guía eléctrica de vivienda · PDF",
+    "titulo": "Tu sistema de *planos eléctricos*",
+    "bajada": "Cómo crear con Claude Code y AutoCAD un proceso que propone la instalación, calcula la potencia y saca el cómputo, con <strong>tus</strong> criterios y la normativa de tu país.",
+    "bullets": [
+      "Qué tiene que tener la computadora y cómo conectar Claude Code con AutoCAD, sin programar",
+      "Cómo escribir tus criterios eléctricos y cargar la normativa de tu país (AEA, NOM, RETIE, REBT…)",
+      "Los pasos con los pedidos para copiar: bocas, llaves y tomas, circuitos, unifilar, planilla de cargas y cómputo",
+      "Ejemplos reales: el plano de una vivienda, su unifilar y el cómputo de materiales"
+    ],
+    "archivo": "/recursos/archivos/electrica.pdf",
+    "formato": "PDF",
+    "fecha": "2026-12-17"
   }
 ]
