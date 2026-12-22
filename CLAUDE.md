@@ -344,7 +344,7 @@ tipografía del logo oficial de Leo. Se carga con `&text=Leo%20IA` (~2 KB).
 8. Modo Agentes (Gemini CLI + Claude Code)
 9. Freepik Renders con IA (Eugenia)
 
-**Precio:** $300 USD (oculto hasta que el usuario hace clic en "Ver inversión")
+**Precio:** no se publica; el modal invita a consultar por email (22/12/2026)
 **Plataforma:** Skool (URL pendiente de Leo)
 **Garantía:** Si no optimizás 10 horas semanales, continúa sin costo
 

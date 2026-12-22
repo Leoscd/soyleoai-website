@@ -3186,54 +3186,29 @@ button {
     margin-bottom: 32px;
 }
 
-.curso-precio-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: rgba(255, 255, 255, 0.6);
-    padding: 11px 22px;
-    border-radius: 100px;
-    font-size: 0.87rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.25s;
-    font-family: inherit;
-}
-
-.curso-precio-toggle:hover {
-    background: rgba(255, 255, 255, 0.09);
-    color: #fff;
-    border-color: rgba(255, 255, 255, 0.18);
-}
-
-.curso-precio-toggle svg {
-    transition: transform 0.3s;
-}
-
-.curso-precio-toggle[aria-expanded="true"] svg {
-    transform: rotate(180deg);
-}
-
 .curso-precio-reveal {
-    margin-top: 16px;
     padding: 20px 24px;
     background: rgba(255, 221, 0, 0.06);
     border: 1px solid rgba(255, 221, 0, 0.18);
     border-radius: 14px;
 }
 
-.curso-precio-amount {
+.curso-precio-consulta {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 2rem;
-    font-weight: 800;
+    font-size: 1.35rem;
+    font-weight: 700;
     color: #FFDD00;
-    line-height: 1;
+    line-height: 1.2;
 }
 
-.curso-precio-amount span {
-    font-size: 2.8rem;
+.curso-precio-mail {
+    display: inline-block;
+    margin-top: 12px;
+    color: #fff;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    overflow-wrap: anywhere;
 }
 
 .curso-precio-nota {
