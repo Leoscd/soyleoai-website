@@ -714,23 +714,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }, 100);
 
-    // ── Precio toggle en modal del curso ──────────────────────────────
-    (function initPrecioToggle() {
-        const btn = document.getElementById('toggle-precio');
-        const reveal = document.getElementById('precio-reveal');
-        if (!btn || !reveal) return;
-
-        btn.addEventListener('click', () => {
-            const isOpen = btn.getAttribute('aria-expanded') === 'true';
-            btn.setAttribute('aria-expanded', String(!isOpen));
-            if (isOpen) {
-                reveal.hidden = true;
-            } else {
-                reveal.hidden = false;
-            }
-        });
-    })();
-
     // ── Modal de Skill Email ──────────────────────────────────────────
     (function initSkillEmailModal() {
         const modal    = document.getElementById('modal-skill-email');
