@@ -133,5 +133,20 @@
     "archivo": "/recursos/archivos/electrica.pdf",
     "formato": "PDF",
     "fecha": "2026-12-17"
+  },
+  {
+    "slug": "municipal",
+    "etiqueta": "Guía de planos municipales · PDF",
+    "titulo": "Tu sistema de *planos municipales*",
+    "bajada": "Cómo crear con Claude Code y AutoCAD un proceso que pasa tu planta a plano municipal, con <strong>las reglas de tu municipio</strong>.",
+    "bullets": [
+      "Qué tiene que tener la computadora y cómo conectar Claude Code con AutoCAD, sin programar",
+      "Cómo dejar por escrito lo que pide tu municipio, y qué buscar según tu país",
+      "Los 7 pasos con los pedidos para copiar: plantas sobre el lote, cortes, frente, superficies y lámina",
+      "Ejemplos reales de una vivienda. Requiere AutoCAD completo (no LT) y Claude Pro"
+    ],
+    "archivo": "/recursos/archivos/municipal.pdf",
+    "formato": "PDF",
+    "fecha": "2026-12-28"
   }
 ]
