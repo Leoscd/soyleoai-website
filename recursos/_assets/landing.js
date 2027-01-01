@@ -29,6 +29,11 @@
   document.querySelector('.jump').textContent = `Quiero ${recurso.formato === 'ZIP' ? 'la herramienta' : 'el recurso'} gratis ↓`;
   document.getElementById('dl').textContent = `Descargar (${formato})`;
 
+  // En GA4: clics en "Descargar" por recurso (no cuenta las bajadas desde el email)
+  document.getElementById('dl').addEventListener('click', () => {
+    if (window.gtag) gtag('event', 'descarga_recurso', { recurso: recurso.slug, formato });
+  });
+
   const form = document.getElementById('lead');
   form.elements.recurso.value = recurso.slug;
   // Primer interacción con el formulario = empezó el paso 1
@@ -64,13 +69,39 @@
     dolor.forEach(x => { if (!x.checked) x.disabled = n >= 3; x.nextElementSibling.style.opacity = x.disabled ? .4 : 1; });
   }));
 
+  // Al elegir el país, el WhatsApp arranca con su código (si todavía no escribieron un número)
+  const CODIGOS = {
+    'Argentina': '+54 9 ', 'México': '+52 ', 'Colombia': '+57 ', 'Chile': '+56 ', 'Perú': '+51 ', 'Uruguay': '+598 ',
+    'Paraguay': '+595 ', 'Bolivia': '+591 ', 'Ecuador': '+593 ', 'Venezuela': '+58 ', 'Costa Rica': '+506 ',
+    'Panamá': '+507 ', 'Guatemala': '+502 ', 'República Dominicana': '+1 ', 'España': '+34 ', 'Estados Unidos': '+1 ', 'Otro': '+'
+  };
+  const wa = form.elements.whatsapp;
+  form.elements.pais.addEventListener('change', e => {
+    const actual = wa.value.trim();
+    if (!actual || Object.values(CODIGOS).some(c => c.trim() === actual)) wa.value = CODIGOS[e.target.value] || '';
+  });
+
+  // Si pegan el número completo detrás del código que ya estaba, queda solo el que pegaron
+  wa.addEventListener('blur', () => { if (wa.value.lastIndexOf('+') > 0) wa.value = wa.value.slice(wa.value.lastIndexOf('+')); });
+
+  // Además de no estar vacíos, estos datos tienen que servir para contactar a la persona
+  const MAL_ESCRITOS = /@(gmai|gmial|gmal|gamil|gnail|hitmail|hotmial|hotmai|homail|outlok|outloo|yaho|yahooo)\.|@(gmail|hotmail|outlook|icloud)\.(con|co|cm|om|comm)$/i;
+  const REGLAS = {
+    nombre: v => /\S{2,}\s+\S+/.test(v),
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) && !MAL_ESCRITOS.test(v),
+    whatsapp: v => {
+      const n = v.replace(/^00/, '+').replace(/[\s().-]/g, '');
+      return /^\+[1-9]\d{9,14}$/.test(n) && !/(\d)\1{6}/.test(n);
+    }
+  };
+
   function validate(step) {
     let ok = true;
     step.querySelectorAll('.field').forEach(f => {
       if (f.classList.contains('hidden')) return;
       let valid = true;
       const input = f.querySelector('input[required], select[required]');
-      if (input) valid = input.type === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(input.value.trim()) : input.value.trim() !== '';
+      if (input) { const v = input.value.trim(); valid = v !== '' && (!REGLAS[input.name] || REGLAS[input.name](v)); }
       if (f.dataset.radio) valid = !!f.querySelector('input:checked');
       if (f.dataset.check) { const n = f.querySelectorAll('input:checked').length; valid = n >= 1 && n <= 3; }
       if ('consent' in f.dataset) valid = document.getElementById('consent').checked;
@@ -79,7 +110,9 @@
     });
     return ok;
   }
-  form.addEventListener('change', e => { const f = e.target.closest('.field'); if (f) f.classList.remove('invalid'); });
+  // Con 'input' y no 'change': así el error se va al escribir y no al salir del campo, que corría
+  // el botón justo cuando lo estaban tocando y se perdía el clic
+  form.addEventListener('input', e => { const f = e.target.closest('.field'); if (f) f.classList.remove('invalid'); });
 
   function show(i) {
     steps[cur].classList.remove('active');
@@ -113,6 +146,8 @@
     }
     const data = collect();
     if (data.website) return; // bot
+    const errEnvio = document.getElementById('errEnvio');
+    errEnvio.classList.add('hidden');
     next.disabled = true; next.textContent = 'Enviando…';
     try {
       if (window.CONFIG.ENDPOINT) {
@@ -124,7 +159,13 @@
       } else {
         console.warn('Sin ENDPOINT configurado. Datos:', data);
       }
-    } catch (err) { console.error(err); }
+    } catch (err) {
+      // Sin datos guardados no hay descarga: se queda en el formulario para reintentar
+      console.error(err);
+      next.disabled = false; next.textContent = 'Descargar';
+      errEnvio.classList.remove('hidden');
+      return;
+    }
     if (window.fbq) fbq('track', 'Lead', {
       content_name: 'guia-skill-presupuestos',
       preferencia: data.preferencia, perfil: data.perfil, pais: data.pais,

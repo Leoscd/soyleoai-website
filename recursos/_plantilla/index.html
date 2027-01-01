@@ -71,7 +71,7 @@
           <div class="field">
             <label for="nombre">Nombre y apellido</label>
             <input type="text" id="nombre" name="nombre" autocomplete="name" required>
-            <div class="err">Contame tu nombre.</div>
+            <div class="err">Poné tu nombre y tu apellido.</div>
           </div>
           <div class="field">
             <label for="email">Email</label>
@@ -98,8 +98,9 @@
             </div>
           </div>
           <div class="field">
-            <label for="whatsapp">WhatsApp <span class="hint">(opcional, con código de país)</span></label>
-            <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" placeholder="+54 9 11 1234 5678">
+            <label for="whatsapp">WhatsApp <span class="hint">(con código de país)</span></label>
+            <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" placeholder="+54 9 11 1234 5678" required>
+            <div class="err">Poné tu número completo, con el + y el código de país. Ejemplo: +54 9 11 1234 5678.</div>
           </div>
         </fieldset>
 
@@ -154,11 +155,12 @@
           </div>
           <div class="field">
             <label for="software">¿Qué software usás principalmente?</label>
-            <select id="software" name="software">
+            <select id="software" name="software" required>
               <option value="">Elegí…</option>
               <option>Revit</option><option>AutoCAD</option><option>ArchiCAD</option><option>SketchUp</option>
               <option>Rhino</option><option>Solo Excel / planillas</option><option>Otro</option>
             </select>
+            <div class="err">Elegí una opción.</div>
           </div>
         </fieldset>
 
@@ -207,15 +209,23 @@
           </div>
           <div class="field">
             <label for="origen">¿Cómo llegaste acá?</label>
-            <select id="origen" name="origen">
+            <select id="origen" name="origen" required>
               <option value="">Elegí…</option>
               <option>Instagram</option><option>Anuncio</option><option>Me lo recomendaron</option>
               <option>Google</option><option>LinkedIn</option><option>YouTube</option><option>Otro</option>
             </select>
+            <div class="err">Elegí una opción.</div>
           </div>
-          <label class="check"><input type="checkbox" name="quiere_llamada" value="si"> Quiero una videollamada gratuita de 20 min para ver qué podría automatizar en mi trabajo.</label>
+          <div class="field" data-radio="quiere_llamada">
+            <legend>¿Querés una videollamada gratuita de 20 min para ver qué podrías automatizar en tu trabajo?</legend>
+            <div class="opts two">
+              <label class="opt"><input type="radio" name="quiere_llamada" value="si"><span>Sí, me interesa</span></label>
+              <label class="opt"><input type="radio" name="quiere_llamada" value="no"><span>Por ahora no</span></label>
+            </div>
+            <div class="err">Elegí una opción.</div>
+          </div>
           <div class="field" data-consent>
-            <label class="check"><input type="checkbox" name="consentimiento" value="si" id="consent"> Acepto recibir la guía y novedades de SoyLeo AI por email. Me puedo dar de baja cuando quiera.</label>
+            <label class="check"><input type="checkbox" name="consentimiento" value="si" id="consent"> Acepto recibir la guía y novedades de SoyLeo AI por email o WhatsApp. Me puedo dar de baja cuando quiera.</label>
             <div class="err">Necesitamos tu OK para enviarte la guía.</div>
           </div>
         </fieldset>
@@ -230,6 +240,7 @@
           <button type="button" class="btn-ghost hidden" id="back">Atrás</button>
           <button type="submit" class="btn-primary" id="next">Continuar</button>
         </div>
+        <div class="err-envio hidden" id="errEnvio" role="alert">No pudimos enviar tus datos, así que la descarga todavía no está lista. Revisá la conexión y tocá Descargar de nuevo.</div>
         <p class="privacy">Tus datos no se comparten con nadie.</p>
       </form>
 

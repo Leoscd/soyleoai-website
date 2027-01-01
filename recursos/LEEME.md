@@ -31,7 +31,8 @@ Vercel publica en 1-2 minutos. Queda en `soyleoai.com/recursos/<slug>` y aparece
 
 Todos los recursos usan el **mismo formulario y la misma Google Sheet**. La columna `recurso`
 indica cuál descargó cada persona, así que una misma persona puede aparecer varias veces, una
-por descarga. El email con el link lo manda el Apps Script (copia en `docs/apps-script-recursos.gs`),
+por descarga. **Todos los datos son obligatorios** (incluido el WhatsApp con código de país) y, si
+el envío falla, la descarga no se habilita. El email con el link lo manda el Apps Script (copia en `docs/apps-script-recursos.gs`),
 que arma el link como `https://soyleoai.com/recursos/archivos/<recurso>.pdf`.
 
 ## Archivos
