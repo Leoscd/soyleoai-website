@@ -35,6 +35,15 @@
   ],
   "headers": [
     {
+      "source": "/recursos/archivos/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/taller(.*)",
       "headers": [
         {
